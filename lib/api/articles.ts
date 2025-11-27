@@ -29,6 +29,7 @@ interface ArticleApiDto {
     created_at?: string;
     updated_at?: string;
   };
+  image_url: string;
   comments_enabled: string | number;
   created_at?: string;
   updated_at?: string;
@@ -49,6 +50,7 @@ const transformArticle = (apiData: ArticleApiDto): Article => ({
   content: apiData.content,
   author_id: apiData.author_id,
   comments_enabled: apiData.comments_enabled,
+  image_url: apiData.image_url ?? null,
   visibility_days: Array.isArray(apiData.visibility_days)
     ? apiData.visibility_days.map(v => ({ day_of_week: v.day_of_week }))
     : [],
@@ -73,6 +75,20 @@ const api = {
       }
     }
   },
+  put: async <T>(url: string, data?: object, config?: ApiConfig): Promise<T> => {
+    try {
+      const response = await apiClient.put<T>(url, data, config);
+      return response.data;
+    } catch (error) {
+      try {
+        const result = await ApiHelper.put<T>(url, data);
+        return result;
+      } catch {
+        throw error;
+      }
+    }
+  },
+  
   post: async <T>(url: string, data?: object, config?: ApiConfig): Promise<T> => {
     try {
       const response = await apiClient.post<T>(url, data, config);
@@ -112,12 +128,23 @@ export const fetchArticles = async (searchQuery = ''): Promise<Article[]> => {
     throw error;
   }
 };
+// export async function getRelatedArticles(id: string | number) {
+//   const res =  await api.get<{ data: ArticleApiDto }>(`/articles/${id}/related`);
+//   // const data = await res.json();
+//   // return data.data;
+//   return res.data.map(transformArticle);
+// }
 export async function getRelatedArticles(id: string | number) {
-  const res =  await api.get<{ data: ArticleApiDto }>(`/articles/${id}/related`);
-  // const data = await res.json();
-  // return data.data;
+  const res = await api.get<ArticleApiDto[]>(`/articles/${id}/related`);
+  console.log("RELATED RAW →", res.data);
+
   return res.data.map(transformArticle);
 }
+export async function updateArticle(id: number | string, data: any) {
+  const res = await api.put(`/articles/${id}`, data);
+  return res.data;
+}
+
 
 
 // export const fetchHomepageArticles = async (filters: HomepageFilters = {}): Promise<{
