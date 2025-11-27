@@ -33,11 +33,13 @@ export default function ArticleCard({ article, isOwner = false }: ArticleCardPro
       <Link href={`/posts/${article.id}`}>
         <div className="relative h-40 w-full mb-3 rounded-lg overflow-hidden">
           <Image
-            src="/photo-JgOeRuGD_Y4-800x400.jpg"
+            // src="/photo-JgOeRuGD_Y4-800x400.jpg"
+            src={article.image_url ? article.image_url : '/photo-JgOeRuGD_Y4-800x400.jpg'}
             alt={article.title}
             layout="fill"
             objectFit="cover"
             className="rounded-lg"
+            unoptimized
           />
           {!isTodayVisible(article.visibility_days) && (
             <div className="absolute top-2 right-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded">

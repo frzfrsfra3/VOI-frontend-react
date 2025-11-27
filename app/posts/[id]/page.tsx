@@ -74,11 +74,29 @@ export default function ArticleDetailPage() {
         .finally(() => setLoading(false));
     }
   }, [id]);
+  // useEffect(() => {
+  //   if (id) {
+  //     getRelatedArticles(id).then(setRelatedArticles);
+  //   }
+  // }, [id]);
+  // useEffect(() => {
+  //   if (id) {
+  //     getRelatedArticles(id).then((res) => {
+  //       console.log("RELATED API →", res);
+  //       setRelatedArticles(res.data); // ← الحل الحقيقي
+  //     });
+  //   }
+  // }, [id]);
   useEffect(() => {
     if (id) {
-      getRelatedArticles(id).then(setRelatedArticles);
+      getRelatedArticles(id).then((res) => {
+        console.log("RAW →", res);
+        setRelatedArticles(Array.isArray(res) ? res : []);
+      });
     }
   }, [id]);
+  
+
   
 
   if (loading) {
@@ -111,11 +129,12 @@ export default function ArticleDetailPage() {
         <div className="avatar-wrapper">
           <div className="avatar">
             <Image
-              src="/research-banner.jpg"
+              src={article.image_url}
               alt={article.author.name}
               width={100}
               height={100}
               className="avatar-img"
+              unoptimized
             />
           </div>
         </div>
@@ -191,12 +210,13 @@ export default function ArticleDetailPage() {
             className="rounded"
           /> */}
           <Image
-  src={item.image_url}
+   src={item.image_url ? item.image_url : '/photo-JgOeRuGD_Y4-800x400.jpg'}
   alt="test"
-  width="300"
-  height="200"
+  width={300}
+            height={200}
   style={{ border: "2px solid red" }}
   onError={() => console.log("IMAGE FAILED:", item.image_url)}
+  unoptimized
 />
 
         </Link>
