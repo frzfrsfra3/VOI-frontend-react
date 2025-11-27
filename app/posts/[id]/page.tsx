@@ -129,7 +129,7 @@ export default function ArticleDetailPage() {
         <div className="avatar-wrapper">
           <div className="avatar">
             <Image
-              src={article.image_url}
+              src={article.image_url ? article.image_url : '/photo-JgOeRuGD_Y4-800x400.jpg'}
               alt={article.author.name}
               width={100}
               height={100}

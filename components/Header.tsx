@@ -21,13 +21,17 @@ function isTokenExpired(token: string): boolean {
 }
 
 export default function Header() {
-  const { user } = useAuth();
+  const { user ,logout} = useAuth();
+
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
     const validToken = token && !isTokenExpired(token);
     setIsLoggedIn(!!user && !!validToken);
+    console.log('usering')
+    console.log(user)
+    
   }, [user]);
 
   return (
@@ -45,6 +49,11 @@ export default function Header() {
               My Articles
             </Link>
           )}
+             { !user? "": user.role_name[0]=="admin" && (
+            <Link href="/admin" className="text-lg font-semibold text-gray-700 hover:text-blue-600">
+             Admin
+            </Link>
+          )}
 
           {!isLoggedIn && (
             <Link href="/register" className="text-lg font-semibold text-gray-700 hover:text-blue-600">
@@ -54,6 +63,11 @@ export default function Header() {
        {!isLoggedIn && (
           <Link href="/login" className="text-lg font-semibold text-gray-700 hover:text-blue-600">
             Login
+          </Link>
+       )}
+          {isLoggedIn && (
+          <Link href="/#" onClick={logout}  className="text-lg font-semibold text-gray-700 hover:text-blue-600">
+            Logout
           </Link>
        )}
 

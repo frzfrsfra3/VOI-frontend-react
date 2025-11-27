@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import axios, { AxiosError } from 'axios';
 import apiClient from '@/services/api';
-
+import { useAuth } from '@/hooks/useAuth';
+import type { LoginCredentials } from '@/types/auth';
 interface LoginResponse {
   data: {
     access_token: string;
@@ -36,6 +37,7 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+ const {login} = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +49,9 @@ export default function LoginPage() {
 
       localStorage.setItem('token', response.data.data.access_token);
       localStorage.setItem('user', JSON.stringify(response.data.data.user));
+      login({email, password});
       router.push('/my-posts');
+     
     } catch (err) {
       const error = err as AxiosError<ApiErrorResponse>;
       setError(

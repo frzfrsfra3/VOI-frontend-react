@@ -7,7 +7,7 @@ import ArticleList from "@/components/articles/ArticleList";
 import SearchBar from "@/components/common/SearchBar";
 import CategoryFilter from "@/components/articles/CategoryFilter";
 import Pagination from "@/components/common/Pagination";
-import SortDropdown from "@/components/articles/SortDropdown";
+// import SortDropdown from "@/components/articles/SortDropdown";d
 import type { Article } from "@/types/article";
 
 export default function HomePage() {
@@ -84,7 +84,7 @@ export default function HomePage() {
 
         <div className="flex flex-col md:flex-row gap-4 mb-8">
           <CategoryFilter selectedCategory={category} />
-          <SortDropdown selectedSort={sort} />
+          {/* <SortDropdown selectedSort={sort} /> */}
         </div>
 
         {isLoading ? (

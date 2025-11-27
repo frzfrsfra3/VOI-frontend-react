@@ -24,6 +24,7 @@ export const useAuth = () => {
     localStorage.setItem('token', response.data.data.access_token);
     localStorage.setItem('user', JSON.stringify(response.data.data.user));
     setUser(response.data.data.user);
+    window.location.reload();
     return response.data;
   };
 

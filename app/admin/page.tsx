@@ -95,12 +95,12 @@ export default function AdminPage() {
                 : 'hover:bg-gray-50'}`}>
               📚 Contacts
             </button>
-            <button onClick={() => { setSection('subscriptions'); setSidebarOpen(false) }}
+            {/* <button onClick={() => { setSection('subscriptions'); setSidebarOpen(false) }}
               className={`w-full text-right px-3 py-2 rounded ${section === 'subscriptions'
                 ? 'bg-blue-50 border-r-4 border-blue-600 text-blue-600'
                 : 'hover:bg-gray-50'}`}>
               📰 الاشتراكات
-            </button>
+            </button> */}
             <button onClick={() => { setSection('comments'); setSidebarOpen(false) }}
               className={`w-full text-right px-3 py-2 rounded ${section === 'comments'
                 ? 'bg-blue-50 border-r-4 border-blue-600 text-blue-600'
@@ -111,7 +111,7 @@ export default function AdminPage() {
               className={`w-full text-right px-3 py-2 rounded ${section === 'magazines'
                 ? 'bg-blue-50 border-r-4 border-blue-600 text-blue-600'
                 : 'hover:bg-gray-50'}`}>
-              📚 المجلات
+              📚 المقالات
             </button>
             <button onClick={() => { setSection('categories'); setSidebarOpen(false) }}
               className={`w-full text-right px-3 py-2 rounded ${section === 'categories'
@@ -129,8 +129,11 @@ export default function AdminPage() {
               <h1 className="text-xl md:text-2xl font-bold">
                 {section === 'users' ? 'المستخدمون'
                   : section === 'subscriptions' ? 'الاشتراكات'
+                  : section === 'contacts' ? 'رسائل التواصل'
+                  
+                  : section === 'categories' ? 'الأصناف'
                     : section === 'comments' ? 'التعليقات'
-                      : 'المجلات'}
+                      : 'المقالات'}
               </h1>
               <p className="text-sm text-gray-500">مرحبًا في لوحة الإدارة</p>
             </div>

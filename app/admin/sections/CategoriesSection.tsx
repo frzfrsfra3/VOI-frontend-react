@@ -25,6 +25,7 @@ export default function CategoriesSection() {
       toast.success('تمت إضافة الصنف')
       setName('')
       setDescription('')
+      dispatch(fetchCategories(token))
     } catch (e: any) {
       toast.error(e?.message || 'حدث خطأ')
     }
@@ -48,6 +49,7 @@ export default function CategoriesSection() {
     try {
       await dispatch(deleteCategory(id)).unwrap()
       toast.success('تم الحذف')
+      dispatch(fetchCategories(token))
     } catch (e: any) {
       toast.error(e?.message || 'حدث خطأ')
     }

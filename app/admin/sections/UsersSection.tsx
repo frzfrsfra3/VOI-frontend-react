@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux'
 import toast from 'react-hot-toast'
 import { RootState } from '@/redux/store'
-import { changeUserRole } from '@/redux/Slices/adminSlice'
+import { changeUserRole, fetchUsers } from '@/redux/Slices/adminSlice'
 
 export default function UsersSection() {
   const dispatch = useDispatch<any>()
@@ -11,6 +11,8 @@ export default function UsersSection() {
     try {
       await dispatch(changeUserRole({ id, role })).unwrap()
       toast.success('تم تغيير صلاحية المستخدم')
+    
+      dispatch(fetchUsers(localStorage.getItem('token')))
       
     } catch (e: any) {
       toast.error(e?.message || 'حدث خطأ أثناء التحديث')
@@ -49,7 +51,7 @@ export default function UsersSection() {
                   onChange={e => handleRoleChange(u.id, e.target.value)}
                   className="border rounded px-2 py-1"
                 >
-                 
+                 <option value="">Select Role</option>
                   <option value="ADMIN">ADMIN</option>
                   <option value="EDITOR">EDITOR</option>
                 </select>

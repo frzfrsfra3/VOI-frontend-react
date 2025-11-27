@@ -146,46 +146,6 @@ export async function updateArticle(id: number | string, data: any) {
 }
 
 
-
-// export const fetchHomepageArticles = async (filters: HomepageFilters = {}): Promise<{
-//   data: Article[];
-//   meta: {
-//     current_page: number;
-//     last_page: number;
-//     per_page: number;
-//     total: number;
-//   };
-// }> => {
-//   try {
-//     const config: ApiConfig = {
-//       params: {
-//         search: filters.search?.trim() || undefined,
-//         category: filters.category || undefined,
-//         sort: filters.sort || 'latest',
-//         page: filters.page || 1,
-//         per_page: filters.per_page || 10
-//       },
-//       paramsSerializer: (params) => {
-//         const result = new URLSearchParams();
-//         for (const [key, value] of Object.entries(params)) {
-//           if (value !== undefined) result.append(key, String(value));
-//         }
-//         return result.toString();
-//       }
-//     };
-
-//     const response = await api.get<{ data: ArticleApiDto[] }>('/articleshomepage', config);
-    
-//     return {
-//       data: response.data.data.map(transformArticle),
-//       meta: response.data.meta
-//     };
-//   } catch (error) {
-//     console.error('[API] Error fetching homepage articles:', error);
-//     throw error;
-//   }
-// };
-// في lib/api/articles.ts
 export const fetchHomepageArticles = async (filters = {}) => {
   try {
     const config = {
