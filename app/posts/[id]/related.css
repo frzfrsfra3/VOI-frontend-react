@@ -1,0 +1,18 @@
+.related-articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  
+  .related-card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    transition: 0.2s;
+  }
+  
+  .related-card:hover {
+    transform: scale(1.03);
+  }
+  
