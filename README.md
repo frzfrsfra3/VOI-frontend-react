@@ -72,9 +72,9 @@ Other shared chunks (total)                | 1.95 kB
 
 1. **Clone & Install**  
   ```bash
-git clone https://github.com/frzfrsfra3/frontend_devteam.git
-cd frontend_devteam
-npm i or npm i --force
+git clone https://github.com/frzfrsfra3/VOI-frontend-react
+cd VOI-frontend-react
+npm i --force
 ```
    
 
